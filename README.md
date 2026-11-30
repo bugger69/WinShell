@@ -17,6 +17,8 @@ compress is a huffman based encoder-decoder to compress your files. It generates
 
 sort is a sorting tool that can execute several types of sort algorithms based on your needs. By default it uses the stl sort algorithm as it's default, and supports the insertion, merge, heap, quick and radix sorts depending on your needs.
 
+calc is a command line calculator tool that relies on a stack.
+
 ## How to set up and build
 You can build via two ways (I just added cmake just in case the project becomes complicated in the future.)
 
