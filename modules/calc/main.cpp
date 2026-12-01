@@ -1,9 +1,16 @@
 #include <iostream>
+#include <sstream>
 #include <vector>
 #include <string>
 
 int seperateArgs(std::vector<std::string> &args) {
-
+    std::vector<std::string> finalargs;
+    std::stringstream str(args[0]);
+    std::string ch;
+    while(getline(str, ch, ' ')) {
+        finalargs.push_back(ch);
+    }
+    args = finalargs;
     return 0;
 }
 
