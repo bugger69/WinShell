@@ -8,7 +8,8 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
 
 int main(int argc, char* argv[]) {
     std::vector<std::string> args(argv + 1, argv + argc), expr;
+    int ret = 0;
 
     expr = convertToPostfix(args);
-    return 0;
+    return ret;
 }
