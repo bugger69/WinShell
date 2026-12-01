@@ -15,6 +15,7 @@ int seperateArgs(std::vector<std::string> &args) {
 }
 
 std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
+    std::vector<std::string> stk;
     return {};
 }
 
