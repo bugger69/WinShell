@@ -16,8 +16,29 @@ int seperateArgs(std::vector<std::string> &args) {
 }
 
 std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
-    std::vector<std::string> stk;
-    return {};
+    std::vector<char> stk;
+    std::vector<std::string> post;
+    for(auto it : args) {
+        if(it.empty()) continue;
+        if(it.size() > 1 || preced.find(it[0]) == preced.end()) {
+            post.push_back(it);
+        } else {
+            while (!stk.empty() && preced[stk.front()] <= preced[it[0]]) {
+                std::string str;
+                str.push_back(stk.front());
+                post.push_back(str);
+                stk.pop_back();
+            }
+            stk.push_back(it[0]);
+        }
+    }
+    while(!stk.empty()) {
+        std::string str;
+        str.push_back(stk.front());
+        post.push_back(str);
+        stk.pop_back();
+    }
+    return post;
 }
 
 int main(int argc, char* argv[]) {
