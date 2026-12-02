@@ -2,6 +2,7 @@
 #include <sstream>
 #include <vector>
 #include <string>
+#include "context.hpp"
 
 int seperateArgs(std::vector<std::string> &args) {
     std::vector<std::string> finalargs;
