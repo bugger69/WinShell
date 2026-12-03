@@ -50,12 +50,19 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
     return post;
 }
 
+int solvePostfix(std::vector<std::string> &expr) {
+    int ret = 0;
+    return ret;
+}
+
 int main(int argc, char* argv[]) {
     std::vector<std::string> args(argv + 1, argv + argc), expr;
-    int ret = 0;
+    int ret = 0, out = 0;
 
     if(args.size() == 1) ret = seperateArgs(args);
     if(ret == 0) expr = convertToPostfix(args);
     printPostfix(expr);
+    if (ret == 0) out = solvePostfix(expr);
+    if(ret == 0) std::cout << out << std::endl;
     return ret;
 }
