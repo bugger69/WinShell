@@ -13,6 +13,19 @@ int printPostfix(std::vector<std::string> &args) {
     return 0;
 }
 
+/* Conversion Helpers */
+int getInt(std::string str) {
+    int number = 0;
+    try {
+        number = std::stoi(str);
+    } catch (const std::invalid_argument&) {
+        return -1;
+    } catch (const std::out_of_range&) {
+        return -2;
+    }
+    return number;
+}
+
 int seperateArgs(std::vector<std::string> &args) {
     std::vector<std::string> finalargs;
     std::stringstream str(args[0]);
@@ -52,6 +65,11 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
 
 int solvePostfix(std::vector<std::string> &expr) {
     int ret = 0;
+    std::vector<int> valstk;
+    std::vector<char> stk;
+    for(auto it : expr) {
+        
+    }
     return ret;
 }
 
