@@ -4,6 +4,15 @@
 #include <string>
 #include "context.hpp"
 
+/* Debugging functions */
+int printPostfix(std::vector<std::string> &args) {
+    for(auto it : args) {
+        std::cout << it;
+    }
+    std::cout << std::endl;
+    return 0;
+}
+
 int seperateArgs(std::vector<std::string> &args) {
     std::vector<std::string> finalargs;
     std::stringstream str(args[0]);
@@ -47,5 +56,6 @@ int main(int argc, char* argv[]) {
 
     if(args.size() == 1) ret = seperateArgs(args);
     if(ret == 0) expr = convertToPostfix(args);
+    printPostfix(expr);
     return ret;
 }
