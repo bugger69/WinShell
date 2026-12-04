@@ -63,19 +63,49 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
     return post;
 }
 
+/* Solving the expression */
+int solveExpr(int u1, int u2, char o) {
+    switch(o) {
+        case '+': {
+            return u1 + u2;
+        }
+        case '-': {
+            return u1 - u2;
+        }
+        case '*': {
+            return u1 * u2;
+        }
+        case '/': {
+            return u1 / u2;
+        }
+        case '^': {
+            return pow(u1, u2);
+        }
+        default: throw std::invalid_argument("Unknown operator");
+    };
+
+        
+}
+
 int solvePostfix(std::vector<std::string> &expr) {
     int ret = 0;
     std::vector<int> valstk;
     std::vector<char> stk;
     for(auto it : expr) {
         if(it.size() == 1 && preced.find(it[0]) != preced.end()) {
-
+            int v1 = stk.front();
+            stk.pop_back();
+            int v2 = stk.front();
+            stk.pop_back();
+            int val = solveExpr(v1, v2, it[0]);
+            stk.push_back(val);
         } else {
             int num = getInt(it);
             if(num < 0) {
                 ret = -1;
                 break;
             }
+            valstk.push_back(num);
         }
     }
     return ret;
