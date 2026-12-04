@@ -2,6 +2,7 @@
 #include <sstream>
 #include <vector>
 #include <string>
+#include <math.h>
 #include "context.hpp"
 
 /* Debugging functions */
