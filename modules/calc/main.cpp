@@ -91,15 +91,14 @@ int solveExpr(int u1, int u2, char o) {
 int solvePostfix(std::vector<std::string> &expr) {
     int ret = 0;
     std::vector<int> valstk;
-    std::vector<char> stk;
     for(auto it : expr) {
         if(it.size() == 1 && preced.find(it[0]) != preced.end()) {
-            int v1 = stk.front();
-            stk.pop_back();
-            int v2 = stk.front();
-            stk.pop_back();
+            int v1 = valstk[valstk.size() - 1];
+            valstk.erase(valstk.begin() + valstk.size() - 1);
+            int v2 = valstk[valstk.size() - 1];
+            valstk.erase(valstk.begin() + valstk.size() - 1);
             int val = solveExpr(v1, v2, it[0]);
-            stk.push_back(val);
+            valstk.push_back(val);
         } else {
             int num = getInt(it);
             if(num < 0) {
@@ -109,6 +108,7 @@ int solvePostfix(std::vector<std::string> &expr) {
             valstk.push_back(num);
         }
     }
+    ret = valstk[valstk.size() - 1];
     return ret;
 }
 
