@@ -68,7 +68,15 @@ int solvePostfix(std::vector<std::string> &expr) {
     std::vector<int> valstk;
     std::vector<char> stk;
     for(auto it : expr) {
-        
+        if(it.size() == 1 && preced.find(it[0]) != preced.end()) {
+
+        } else {
+            int num = getInt(it);
+            if(num < 0) {
+                ret = -1;
+                break;
+            }
+        }
     }
     return ret;
 }
