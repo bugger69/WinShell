@@ -126,7 +126,6 @@ int main(int argc, char* argv[]) {
 
     if(args.size() == 1) ret = seperateArgs(args);
     if(ret == 0) expr = convertToPostfix(args);
-    printPostfix(expr);
     if (ret == 0) out = solvePostfix(expr);
     if(ret == 0) std::cout << out << std::endl;
     return ret;
