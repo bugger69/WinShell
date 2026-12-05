@@ -46,7 +46,7 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
         if(it.size() > 1 || preced.find(it[0]) == preced.end()) {
             post.push_back(it);
         } else {
-            while (!stk.empty() && preced[stk.size() - 1] <= preced[it[0]]) {
+            while (!stk.empty() && preced[stk.size() - 1] >= preced[it[0]]) {
                 std::string str;
                 str.push_back(stk[stk.size() - 1]);
                 post.push_back(str);
