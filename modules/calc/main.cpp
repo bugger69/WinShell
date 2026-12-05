@@ -46,7 +46,7 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
         if(it.size() > 1 || preced.find(it[0]) == preced.end()) {
             post.push_back(it);
         } else {
-            while (!stk.empty() && preced[stk.size() - 1] >= preced[it[0]]) {
+            while (!stk.empty() && preced[stk[stk.size() - 1]] >= preced[it[0]]) {
                 std::string str;
                 str.push_back(stk[stk.size() - 1]);
                 post.push_back(str);
@@ -118,6 +118,7 @@ int main(int argc, char* argv[]) {
 
     if(args.size() == 1) ret = seperateArgs(args);
     if(ret == 0) expr = convertToPostfix(args);
+    printPostfix(expr);
     if (ret == 0) out = solvePostfix(expr);
     if(ret == 0) std::cout << out << std::endl;
     return ret;
