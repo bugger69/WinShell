@@ -8,7 +8,7 @@
 /* Debugging functions */
 int printPostfix(std::vector<std::string> &args) {
     for(auto it : args) {
-        std::cout << it;
+        std::cout << it << " ";
     }
     std::cout << std::endl;
     return 0;
@@ -43,12 +43,20 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
     std::vector<std::string> post;
     for(auto it : args) {
         if(it.empty()) continue;
-        if(it.size() > 1 || preced.find(it[0]) == preced.end()) {
+        if(it == "(") {
+            stk.push_back(it[0]);
+        } else if (it == ")") {
+            while(stk.back() != '(') {
+                post.push_back(std::string(1, stk.back()));
+                stk.pop_back();
+            }
+            stk.pop_back();
+        } else if(it.size() > 1 || preced.find(it[0]) == preced.end()) {
             post.push_back(it);
         } else {
-            while (!stk.empty() && preced[stk[stk.size() - 1]] >= preced[it[0]]) {
+            while (!stk.empty() && preced[stk.back()] >= preced[it[0]]) {
                 std::string str;
-                str.push_back(stk[stk.size() - 1]);
+                str.push_back(stk.back());
                 post.push_back(str);
                 stk.pop_back();
             }
@@ -57,7 +65,7 @@ std::vector<std::string> convertToPostfix(std::vector<std::string> &args) {
     }
     while(!stk.empty()) {
         std::string str;
-        str.push_back(stk[stk.size() - 1]);
+        str.push_back(stk.back());
         post.push_back(str);
         stk.pop_back();
     }
